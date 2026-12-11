@@ -1,6 +1,6 @@
-# Astral Harvest — 0.1.0-alpha
+# Astral Harvest — 0.1.1-alpha
 
-Экспериментальный мод для Minecraft Java 1.21.1 / NeoForge 21.1.267 / JDK 21. Мистические многоблочные растения, карты Таро, ручной поблочный сбор и астральные ритуалы. Полная сборка и запуск Minecraft пока не проверены.
+Экспериментальный мод для Minecraft Java 1.21.1 / Fabric Loader 0.16.14+ / Fabric API / JDK 21. Мистические многоблочные растения, карты Таро, ручной поблочный сбор и астральные ритуалы. Полная сборка и запуск Minecraft пока не проверены.
 
 ## Сборка
 
@@ -11,7 +11,7 @@ gradle runClient
 gradle build
 ```
 
-JAR при успешной сборке: build/libs/astral-harvest-0.1.0-alpha.jar.
+JAR при успешной сборке: build/libs/astral-harvest-fabric-0.1.1-alpha.jar.
 
 Для повторной генерации моделей, текстур и данных: `python -m pip install Pillow`, затем `python tools/generate_assets.py`. Также доступен workflow Generate game assets в GitHub Actions.
 
@@ -28,3 +28,7 @@ JAR при успешной сборке: build/libs/astral-harvest-0.1.0-alpha.
 ## Статус
 
 Прототип, не готовый игровой релиз. Полноценная система созвездий, собственные модели боссов и модульные улучшения экипировки запланированы. Текущие модели используют JSON-геометрию, оригинальные текстуры и кастомный рендерер магических кругов. Оригинальные код и ресурсы — MIT, без файлов CelesTech или Mystical Agriculture.
+
+## Установка
+
+Установите Fabric Loader для Minecraft 1.21.1 и Fabric API 0.115.6+1.21.1 (или совместимую версию). Поместите JAR мода и Fabric API в папку mods. Сборка NeoForge сохранена в ветке `neoforge-1.21.1`.
