@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "astralharvest",
+  "version": "${version}",
+  "name": "Astral Harvest",
+  "description": "Mystical multiblock farming, tarot, and celestial rituals.",
+  "license": "MIT",
+  "icon": "assets/astralharvest/textures/item/star_crystal.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.astralharvest.AstralHarvest"
+    ],
+    "client": [
+      "dev.astralharvest.ClientVisuals"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
