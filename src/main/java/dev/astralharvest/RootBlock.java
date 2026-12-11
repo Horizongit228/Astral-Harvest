@@ -29,7 +29,7 @@ public final class RootBlock extends Block implements EntityBlock {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) { b.add(AGE,ATTUNED,AWAKENED); }
     @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s) { return new RootEntity(p,s); }
     public static GrowthPlan.Kind kind(BlockState s) {
-        for(var k:GrowthPlan.Kind.values()) if(s.is(AstralHarvest.ROOTS.get(k).get())) return k;
+        for(var k:GrowthPlan.Kind.values()) if(s.is(AstralHarvest.ROOTS.get(k))) return k;
         throw new IllegalArgumentException("Not an astral root");
     }
     @Override protected void onPlace(BlockState s,Level l,BlockPos p,BlockState old,boolean moving) {
@@ -40,7 +40,7 @@ public final class RootBlock extends Block implements EntityBlock {
         if(s.getValue(AGE)>=3) return;
         var k=kind(s); int next=s.getValue(AGE)+1;
         if(s.getValue(ATTUNED) && condition(l,p,k) && room(l,p,k,next)) {
-            for(var c:GrowthPlan.stage(k,next)) l.setBlock(p.offset(c.x(),c.y(),c.z()),AstralHarvest.PARTS.get(k).get(c.part()).get().defaultBlockState(),Block.UPDATE_ALL);
+            for(var c:GrowthPlan.stage(k,next)) l.setBlock(p.offset(c.x(),c.y(),c.z()),AstralHarvest.PARTS.get(k).get(c.part()).defaultBlockState(),Block.UPDATE_ALL);
             l.setBlock(p,s.setValue(AGE,next),Block.UPDATE_ALL);
             l.sendParticles(ParticleTypes.END_ROD,p.getX()+.5,p.getY()+1.5,p.getZ()+.5,30,1,1,1,.03);
             l.playSound(null,p,SoundEvents.AMETHYST_BLOCK_CHIME,SoundSource.BLOCKS,1F,.8F+next*.2F);
@@ -70,13 +70,13 @@ public final class RootBlock extends Block implements EntityBlock {
         var k=kind(s);
         for(var c:GrowthPlan.cells(k)) if(c.stage()<=s.getValue(AGE)) {
             BlockPos q=p.offset(c.x(),c.y(),c.z());
-            if(!l.hasChunkAt(q)||l.getBlockState(q).is(AstralHarvest.PARTS.get(k).get(c.part()).get())) return true;
+            if(!l.hasChunkAt(q)||l.getBlockState(q).is(AstralHarvest.PARTS.get(k).get(c.part()))) return true;
         }
         return false;
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos p,Player player,InteractionHand hand,BlockHitResult hit) {
         var k=kind(s);
-        if(!stack.is(AstralHarvest.CARDS.get(k).get())) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if(!stack.is(AstralHarvest.CARDS.get(k))) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(!l.isClientSide) {
             if(!s.getValue(ATTUNED)) {
                 l.setBlock(p,s.setValue(ATTUNED,true),Block.UPDATE_ALL); l.scheduleTick(p,this,DELAY);
@@ -106,7 +106,7 @@ public final class RootBlock extends Block implements EntityBlock {
             if(!l.noCollision(mob)) continue;
             mob.setCustomName(Component.translatable("entity.astralharvest.guardian")); mob.setCustomNameVisible(true);
             var hp=mob.getAttribute(Attributes.MAX_HEALTH); if(hp!=null) hp.setBaseValue(80); mob.setHealth(80);
-            mob.setGlowingTag(true); mob.setPersistenceRequired(); mob.getPersistentData().putBoolean("astralharvest_guardian",true);
+            mob.setGlowingTag(true); mob.setPersistenceRequired(); mob.addTag(AstralHarvest.GUARDIAN_TAG);
             if(l.addFreshEntity(mob)) {
                 l.setBlock(p,s.setValue(AWAKENED,true),Block.UPDATE_ALL); mob.setTarget(player);
                 l.sendParticles(ParticleTypes.WITCH,q.getX()+.5,q.getY()+1,q.getZ()+.5,80,.7,1,.7,.08);
