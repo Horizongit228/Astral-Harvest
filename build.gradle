@@ -1,14 +1,19 @@
 plugins {
-    id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'fabric-loom' version '1.10.5'
 }
 group = 'dev.astralharvest'
-version = '0.1.0-alpha'
-base { archivesName = 'astral-harvest' }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-neoForge {
-    version = '21.1.267'
-    runs { client { client() }; server { server(); programArgument '--nogui' } }
-    mods { astralharvest { sourceSet(sourceSets.main) } }
+version = '0.1.1-alpha'
+base { archivesName = 'astral-harvest-fabric' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.115.6+1.21.1'
 }
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 21 }
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
