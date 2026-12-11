@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: astral-build-main
+  group: astral-fabric-build-main
   cancel-in-progress: true
 jobs:
   build:
@@ -29,25 +29,25 @@ jobs:
         run: gradle build --no-daemon --stacktrace
       - name: Verify mod contents
         run: |
-          JAR=build/libs/astral-harvest-0.1.0-alpha.jar
+          JAR=build/libs/astral-harvest-fabric-0.1.1-alpha.jar
           test -s "$JAR"
-          jar tf "$JAR" | grep -Fx 'META-INF/neoforge.mods.toml'
+          jar tf "$JAR" | grep -Fx 'fabric.mod.json'
           jar tf "$JAR" | grep -Fx 'dev/astralharvest/AstralHarvest.class'
           jar tf "$JAR" | grep -Fx 'assets/astralharvest/lang/ru_ru.json'
       - uses: actions/upload-artifact@v4
         with:
-          name: astral-harvest-0.1.0-alpha
-          path: build/libs/astral-harvest-0.1.0-alpha.jar
+          name: astral-harvest-fabric-0.1.1-alpha
+          path: build/libs/astral-harvest-fabric-0.1.1-alpha.jar
           if-no-files-found: error
       - name: Publish alpha JAR
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG=v0.1.0-alpha
-          JAR=build/libs/astral-harvest-0.1.0-alpha.jar
+          TAG=v0.1.1-alpha-fabric
+          JAR=build/libs/astral-harvest-fabric-0.1.1-alpha.jar
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$JAR" --clobber
           else
-            gh release create "$TAG" "$JAR" --target "$GITHUB_SHA" --prerelease --title "Astral Harvest 0.1.0 Alpha" --notes "Minecraft 1.21.1 / NeoForge / Java 21. Three multiblock crops and a dedicated creative inventory tab. Experimental build; in-game testing pending."
+            gh release create "$TAG" "$JAR" --target "$GITHUB_SHA" --prerelease --title "Astral Harvest 0.1.1 Alpha — Fabric" --notes "Minecraft 1.21.1 / Fabric Loader 0.16.14+ / Fabric API / Java 21. Three multiblock crops and a dedicated creative inventory tab. Experimental build; in-game testing pending."
           fi
