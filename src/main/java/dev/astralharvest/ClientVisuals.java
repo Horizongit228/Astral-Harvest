@@ -8,15 +8,10 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
-@EventBusSubscriber(modid=AstralHarvest.ID,bus=EventBusSubscriber.Bus.MOD,value=Dist.CLIENT)
-public final class ClientVisuals {
-    @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e) {
-        e.registerBlockEntityRenderer(AstralHarvest.ROOT_ENTITY.get(),RootRenderer::new);
+public final class ClientVisuals implements net.fabricmc.api.ClientModInitializer {
+    @Override public void onInitializeClient() {
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(AstralHarvest.ROOT_ENTITY,RootRenderer::new);
     }
     public static final class RootRenderer implements BlockEntityRenderer<RootEntity> {
         private static final ResourceLocation WHITE=ResourceLocation.fromNamespaceAndPath(AstralHarvest.ID,"textures/effect/white.png");
