@@ -4,16 +4,16 @@
 
 ## Сборка
 
-Установите JDK 21 и Gradle 8.14.3. Для восстановления игровых ресурсов используется оригинальный Python-генератор в tools/generate_assets.py (нужен Pillow).
+Установите JDK 21 и Gradle 8.14.3. Все игровые ресурсы уже включены в репозиторий. Для сборки Python не требуется.
 
 ```bash
-python -m pip install Pillow
-python tools/generate_assets.py
 gradle runClient
 gradle build
 ```
 
 JAR при успешной сборке: build/libs/astral-harvest-0.1.0-alpha.jar.
+
+Для повторной генерации моделей, текстур и данных: `python -m pip install Pillow`, затем `python tools/generate_assets.py`. Также доступен workflow Generate game assets в GitHub Actions.
 
 ## Культуры
 
