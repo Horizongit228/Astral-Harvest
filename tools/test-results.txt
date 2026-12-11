@@ -1,0 +1,5 @@
+STAR: 12 harvestable cells; stages 2 / 5 / 5
+MOON: 16 harvestable cells; stages 3 / 5 / 8
+TOWER: 19 harvestable cells; stages 4 / 8 / 7
+76 JSON files parsed; model/texture links and PNG verified
+Full NeoForge compilation and Minecraft launch: NOT RUN (Gradle unavailable, no dependency network).
