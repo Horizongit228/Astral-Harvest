@@ -55,7 +55,7 @@ public class AstralHarvest {
         DISPLAY.add(SWORD);
     }
     public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<RootEntity>> ROOT_ENTITY = BLOCK_ENTITIES.register("root",()->BlockEntityType.Builder.of(RootEntity::new,ROOTS.values().stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
-    public static final DeferredHolder<CreativeModeTab,CreativeModeTab> TAB = TABS.register("garden",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.astralharvest.garden")).icon(()->new ItemStack(STAR_CRYSTAL.get())).displayItems((p,o)->DISPLAY.forEach(i->o.accept(i.get()))).build());
+    public static final DeferredHolder<CreativeModeTab,CreativeModeTab> TAB = TABS.register("garden",()->CreativeModeTab.builder().title(Component.translatable("itemGroup.astralharvest.garden")).icon(()->new ItemStack(STAR_CRYSTAL.get())).displayItems((p,o)->{ for(var kind:GrowthPlan.Kind.values()) o.accept(SEEDS.get(kind).get()); for(var kind:GrowthPlan.Kind.values()) o.accept(CARDS.get(kind).get()); o.accept(FIBER.get()); o.accept(DUST.get()); o.accept(STAR_CRYSTAL.get()); o.accept(MOON_CRYSTAL.get()); o.accept(TOWER_CRYSTAL.get()); o.accept(HEART.get()); o.accept(SWORD.get()); }).build());
     private static DeferredItem<Item> item(String name,Item.Properties props) { var i=ITEMS.registerSimpleItem(name,props); DISPLAY.add(i); return i; }
     public AstralHarvest(IEventBus bus) {
         BLOCKS.register(bus); ITEMS.register(bus); BLOCK_ENTITIES.register(bus); TABS.register(bus);
