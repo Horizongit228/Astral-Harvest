@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    " S ",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:calcite"
+    },
+    "S": {
+      "item": "astralharvest:star_seed"
+    }
+  },
+  "result": {
+    "id": "astralharvest:moon_seed",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "G": {
+      "item": "astralharvest:star_crystal"
+    }
+  },
+  "result": {
+    "id": "astralharvest:tarot_moon",
+    "count": 1
+  }
+}

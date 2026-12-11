@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    " H ",
+    " S "
+  ],
+  "key": {
+    "C": {
+      "item": "astralharvest:tower_crystal"
+    },
+    "H": {
+      "item": "astralharvest:guardian_heart"
+    },
+    "S": {
+      "item": "minecraft:diamond_sword"
+    }
+  },
+  "result": {
+    "id": "astralharvest:astral_blade",
+    "count": 1
+  }
+}

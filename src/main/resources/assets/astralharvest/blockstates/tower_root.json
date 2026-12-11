@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "age=0,attuned=false,awakened=false": {
+      "model": "astralharvest:block/tower_root_0"
+    },
+    "age=0,attuned=false,awakened=true": {
+      "model": "astralharvest:block/tower_root_0"
+    },
+    "age=0,attuned=true,awakened=false": {
+      "model": "astralharvest:block/tower_root_0"
+    },
+    "age=0,attuned=true,awakened=true": {
+      "model": "astralharvest:block/tower_root_0"
+    },
+    "age=1,attuned=false,awakened=false": {
+      "model": "astralharvest:block/tower_root_1"
+    },
+    "age=1,attuned=false,awakened=true": {
+      "model": "astralharvest:block/tower_root_1"
+    },
+    "age=1,attuned=true,awakened=false": {
+      "model": "astralharvest:block/tower_root_1"
+    },
+    "age=1,attuned=true,awakened=true": {
+      "model": "astralharvest:block/tower_root_1"
+    },
+    "age=2,attuned=false,awakened=false": {
+      "model": "astralharvest:block/tower_root_2"
+    },
+    "age=2,attuned=false,awakened=true": {
+      "model": "astralharvest:block/tower_root_2"
+    },
+    "age=2,attuned=true,awakened=false": {
+      "model": "astralharvest:block/tower_root_2"
+    },
+    "age=2,attuned=true,awakened=true": {
+      "model": "astralharvest:block/tower_root_2"
+    },
+    "age=3,attuned=false,awakened=false": {
+      "model": "astralharvest:block/tower_root_3"
+    },
+    "age=3,attuned=false,awakened=true": {
+      "model": "astralharvest:block/tower_root_3"
+    },
+    "age=3,attuned=true,awakened=false": {
+      "model": "astralharvest:block/tower_root_3"
+    },
+    "age=3,attuned=true,awakened=true": {
+      "model": "astralharvest:block/tower_root_3"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    " M ",
+    " O "
+  ],
+  "key": {
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "M": {
+      "item": "astralharvest:moon_crystal"
+    }
+  },
+  "result": {
+    "id": "astralharvest:tower_seed",
+    "count": 1
+  }
+}
